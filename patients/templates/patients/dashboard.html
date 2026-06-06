@@ -1,0 +1,250 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+
+            <i class="bi bi-speedometer2"></i>
+
+            Dashboard
+
+        </h2>
+
+        <p class="text-muted">
+
+            Welcome to the Health Prediction System
+
+        </p>
+
+    </div>
+
+    <!-- Statistics Cards -->
+
+    <div class="row">
+
+        <!-- Total Patients -->
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+
+                                Total Patients
+
+                            </h6>
+
+                            <h2 class="fw-bold text-primary">
+
+                                {{ total_patients }}
+
+                            </h2>
+
+                        </div>
+
+                        <div>
+
+                            <i class="bi bi-people-fill fs-1 text-primary"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- High Risk Patients -->
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6 class="text-muted">
+
+                                High Risk Patients
+
+                            </h6>
+
+                            <h2 class="fw-bold text-danger">
+
+                                {{ high_risk_patients }}
+
+                            </h2>
+
+                        </div>
+
+                        <div>
+
+                            <i class="bi bi-heart-pulse-fill fs-1 text-danger"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">
+
+                        Quick Actions
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-4 mb-3">
+
+                            <a href="{% url 'patient_add' %}"
+                               class="btn btn-success w-100 p-3">
+
+                                <i class="bi bi-person-plus-fill"></i>
+
+                                Add New Patient
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <a href="{% url 'patient_list' %}"
+                               class="btn btn-primary w-100 p-3">
+
+                                <i class="bi bi-table"></i>
+
+                                View Patient List
+
+                            </a>
+
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+
+                            <a href="/api/patients/"
+                               class="btn btn-dark w-100 p-3">
+
+                                <i class="bi bi-code-slash"></i>
+
+                                View API
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Information Section -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-12">
+
+            <div class="card shadow border-0">
+
+                <div class="card-header bg-info text-white">
+
+                    <h5 class="mb-0">
+
+                        Health Prediction Rules
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        <li>
+
+                            Glucose > 140 and Cholesterol > 240
+                            = High Diabetes and Heart Disease Risk
+
+                        </li>
+
+                        <li>
+
+                            Glucose > 140
+                            = Possible Diabetes Risk
+
+                        </li>
+
+                        <li>
+
+                            Cholesterol > 240
+                            = High Cholesterol Risk
+
+                        </li>
+
+                        <li>
+
+                            Otherwise
+                            = Healthy Range
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

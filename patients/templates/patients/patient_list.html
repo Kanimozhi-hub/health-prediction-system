@@ -1,0 +1,232 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}
+Patient List
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            <i class="bi bi-people-fill"></i>
+            Patient List
+        </h2>
+
+        <a href="{% url 'patient_add' %}"
+           class="btn btn-success">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            Add Patient
+
+        </a>
+
+    </div>
+
+    <!-- Search Box -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <input
+                type="text"
+                id="searchInput"
+                class="form-control"
+                placeholder="Search Patient by Name or Email...">
+
+        </div>
+
+    </div>
+
+    <!-- Patient Table -->
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table
+                    class="table table-bordered table-hover align-middle"
+                    id="patientTable">
+
+                    <thead class="table-primary">
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Full Name</th>
+
+                            <th>Email</th>
+
+                            <th>Glucose</th>
+
+                            <th>Haemoglobin</th>
+
+                            <th>Cholesterol</th>
+
+                            <th>Health Remark</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for patient in patients %}
+
+                        <tr>
+
+                            <td>
+                                {{ patient.id }}
+                            </td>
+
+                            <td>
+                                {{ patient.full_name }}
+                            </td>
+
+                            <td>
+                                {{ patient.email }}
+                            </td>
+
+                            <td>
+                                {{ patient.glucose }}
+                            </td>
+
+                            <td>
+                                {{ patient.haemoglobin }}
+                            </td>
+
+                            <td>
+                                {{ patient.cholesterol }}
+                            </td>
+
+                            <td>
+
+                                {% if "High" in patient.remarks %}
+
+                                <span class="badge bg-danger">
+
+                                    {{ patient.remarks }}
+
+                                </span>
+
+                                {% elif "Possible" in patient.remarks %}
+
+                                <span class="badge bg-warning text-dark">
+
+                                    {{ patient.remarks }}
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-success">
+
+                                    {{ patient.remarks }}
+
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{% url 'patient_edit' patient.id %}"
+                                   class="btn btn-warning btn-sm">
+
+                                    <i class="bi bi-pencil-square"></i>
+
+                                    Edit
+
+                                </a>
+
+                                <a href="{% url 'patient_delete' patient.id %}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure you want to delete this patient?');">
+
+                                    <i class="bi bi-trash-fill"></i>
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8"
+                                class="text-center text-muted">
+
+                                No Patients Found
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Search Script -->
+
+<script>
+
+document
+.getElementById("searchInput")
+.addEventListener("keyup", function() {
+
+    let filter =
+        this.value.toLowerCase();
+
+    let rows =
+        document.querySelectorAll(
+            "#patientTable tbody tr"
+        );
+
+    rows.forEach(function(row){
+
+        let text =
+            row.innerText.toLowerCase();
+
+        if(text.includes(filter)){
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

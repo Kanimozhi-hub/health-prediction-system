@@ -1,0 +1,186 @@
+{% extends 'patients/base.html' %}
+
+{% block title %}
+Patient Form
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    {% if patient %}
+                        <h4>Edit Patient</h4>
+                    {% else %}
+                        <h4>Add Patient</h4>
+                    {% endif %}
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    name="full_name"
+                                    class="form-control"
+                                    value="{{ patient.full_name|default:'' }}"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Date of Birth
+                                </label>
+
+                                <input
+                                    type="date"
+                                    name="dob"
+                                    class="form-control"
+                                    value="{{ patient.dob|date:'Y-m-d' }}"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ patient.email|default:'' }}"
+                                required>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Glucose
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    name="glucose"
+                                    class="form-control"
+                                    value="{{ patient.glucose|default:'' }}"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Haemoglobin
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    name="haemoglobin"
+                                    class="form-control"
+                                    value="{{ patient.haemoglobin|default:'' }}"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+
+                                <label class="form-label">
+                                    Cholesterol
+                                </label>
+
+                                <input
+                                    type="number"
+                                    step="0.01"
+                                    name="cholesterol"
+                                    class="form-control"
+                                    value="{{ patient.cholesterol|default:'' }}"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                        {% if patient %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Current Remark
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="3"
+                                readonly>{{ patient.remarks }}</textarea>
+
+                        </div>
+
+                        {% endif %}
+
+                        <div class="text-center">
+
+                            <button
+                                type="submit"
+                                class="btn btn-success">
+
+                                {% if patient %}
+                                    Update Patient
+                                {% else %}
+                                    Save Patient
+                                {% endif %}
+
+                            </button>
+
+                            <a href="{% url 'patient_list' %}"
+                               class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
